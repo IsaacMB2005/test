@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Test Defensa Técnica — App-FYAG</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --card-alt: #f8fafc;
+      --border: #dfe4ec;
+      --text: #111827;
+      --muted: #5b6472;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --primary-fg: #ffffff;
+      --secondary: #e8edf4;
+      --secondary-fg: #1f2937;
+      --success: #16a34a;
+      --success-bg: #ecfdf3;
+      --success-border: #86efac;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --warning: #d97706;
+      --code-bg: #eef2f7;
+      --code-fg: #0f172a;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    html.dark {
+      --bg: #0d1117;
+      --card: #161b22;
+      --card-alt: #1c222b;
+      --border: #2c3543;
+      --text: #f0f6fc;
+      --muted: #9aa5b5;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --primary-fg: #052e16;
+      --secondary: #242c38;
+      --secondary-fg: #e2e8f0;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --success-border: rgba(34, 197, 94, 0.48);
+      --error: #f87171;
+      --error-bg: rgba(248, 113, 113, 0.14);
+      --error-border: rgba(248, 113, 113, 0.48);
+      --warning: #f59e0b;
+      --code-bg: #263040;
+      --code-fg: #e2e8f0;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 0.12rem 0.36rem;
+      border-radius: 0.3rem;
+      background-color: var(--code-bg);
+      color: var(--code-fg);
+      word-break: break-word;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 12px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    h1 {
+      margin: 2px 0 4px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: var(--card-alt);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: opacity 120ms ease, transform 80ms ease, border-color 120ms ease, background-color 120ms ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      border-color: var(--border);
+      color: var(--secondary-fg);
+    }
+
+    .divider {
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--card-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .pill.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background-color: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .seg-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stats strong {
+      color: var(--text);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--secondary);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width 200ms ease;
+      border-radius: 999px;
+    }
+
+    .q-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .map-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--card-alt);
+      color: var(--muted);
+    }
+
+    .map-btn.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      color: var(--text);
+    }
+
+    .map-btn.answered-neutral {
+      background-color: rgba(22, 163, 74, 0.14);
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .map-btn.answered-ok {
+      background-color: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .map-btn.answered-bad {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge-primary {
+      background-color: var(--primary);
+      color: var(--primary-fg);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-outline {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .speaker {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .q-title {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background-color: var(--card-alt);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background-color: rgba(22, 163, 74, 0.1);
+    }
+
+    .opt-btn.selected .opt-letter {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background-color: var(--success-bg);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: #ffffff;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .feedback.ok {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .feedback.bad {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feedback.ok .feedback-title {
+      color: var(--success);
+    }
+
+    .feedback.bad .feedback-title {
+      color: var(--error);
+    }
+
+    .nav-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .results-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .score-boxes {
+      display: flex;
+      gap: 10px;
+    }
+
+    .score-box {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--card-alt);
+      text-align: center;
+      min-width: 92px;
+    }
+
+    .score-box .lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .score-box .val {
+      font-size: 21px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .bd-card {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--card-alt);
+    }
+
+    .bd-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .review-card {
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .review-card.ok {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .review-card.bad {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 14px;
+      }
+      .q-title {
+        font-size: 16px;
+      }
+      .nav-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      #btn-prev {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow">App-FYAG • Defensa Técnica</div>
+          <h1>Test Interactivo con Alternativas</h1>
+          <p class="subtitle">20 preguntas de la ronda de defensa (Seguridad, BD/ACID, Offline/QR y Cloud/QA).</p>
+        </div>
+        <div class="btn-row">
+          <button id="btn-theme" type="button" title="Cambiar tema">🌙 Tema</button>
+          <button id="btn-shuffle" type="button" class="btn-secondary">Mezclar</button>
+          <button id="btn-reset" type="button">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="divider">
+        <div class="pills-wrap">
+          <span class="pill-label">Bloque:</span>
+          <div id="category-pills" class="pills-wrap"></div>
+        </div>
+
+        <div class="mode-row">
+          <div class="segmented" role="group" aria-label="Modo de evaluación">
+            <button id="mode-practice" type="button" class="seg-btn active">Práctica (inmediato)</button>
+            <button id="mode-exam" type="button" class="seg-btn">Simulacro (nota al final)</button>
+          </div>
+          <div class="stats">
+            <span id="stat-progress">0 / 20</span>
+            <strong id="stat-score">Aciertos: 0</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+      <div id="question-map" class="q-map"></div>
+    </section>
+
+    <main id="quiz-view" class="card">
+      <div class="q-meta">
+        <div class="badge-group">
+          <span id="q-badge-num" class="badge-primary">Pregunta 1</span>
+          <span id="q-badge-cat" class="badge-outline">Sección</span>
+        </div>
+        <span id="q-speaker" class="speaker">Ideal: Expositor</span>
+      </div>
+
+      <h2 id="q-text" class="q-title"></h2>
+      <div id="options-container" class="options"></div>
+
+      <div id="feedback-box" class="feedback hidden">
+        <div id="feedback-title" class="feedback-title"></div>
+        <div id="feedback-body"></div>
+      </div>
+
+      <div class="nav-bar">
+        <button id="btn-prev" type="button">← Anterior</button>
+        <div class="nav-right">
+          <button id="btn-finish" type="button" class="btn-secondary">Finalizar</button>
+          <button id="btn-next" type="button" class="btn-primary">Siguiente →</button>
+        </div>
+      </div>
+    </main>
+
+    <section id="results-view" class="card hidden">
+      <div class="results-head">
+        <div>
+          <div class="eyebrow">Resultado</div>
+          <h2 style="margin: 2px 0 4px; font-size: 20px;">Resumen de Desempeño</h2>
+          <p id="res-subtitle" class="subtitle"></p>
+        </div>
+        <div class="score-boxes">
+          <div class="score-box">
+            <div class="lbl">Aciertos</div>
+            <div id="res-score" class="val">0 / 20</div>
+          </div>
+          <div class="score-box">
+            <div class="lbl">Nota (60%)</div>
+            <div id="res-grade" class="val">1.0</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <strong style="font-size: 14px;">Rendimiento por bloque</strong>
+        <div id="res-breakdown" class="breakdown-grid"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top: 16px;">
+        <button id="btn-retry-wrong" type="button" class="btn-primary hidden">Repasar incorrectas</button>
+        <button id="btn-back-quiz" type="button" class="btn-secondary">Volver a preguntas</button>
+        <button id="btn-restart-all" type="button">Nuevo intento completo</button>
+      </div>
+
+      <div class="divider">
+        <div class="mode-row">
+          <strong style="font-size: 14px;">Revisión de respuestas</strong>
+          <label style="font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input id="chk-only-wrong" type="checkbox" />
+            Solo incorrectas / pendientes
+          </label>
+        </div>
+        <div id="res-review-list" class="review-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "all", label: "Todas" },
+      { id: "sec1", label: "1. Seguridad y Ley 19.628" },
+      { id: "sec2", label: "2. BD, ACID e Inventario" },
+      { id: "sec3", label: "3. Frontend, Offline y QR" },
+      { id: "sec4", label: "4. Arquitectura, Cloud y QA" }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        cat: "sec1",
+        catName: "1. Seguridad y Ley 19.628",
+        speaker: "Benjamín",
+        question: "Si JWT es stateless (sin estado), ¿por qué crearon la tabla <code>sesion_usuario</code> en PostgreSQL?",
+        options: [
+          "Para almacenar los JWT sin firmar en texto plano y reconstruir la identidad del usuario sin usar claves secretas.",
+          "Porque un JWT puro no se puede revocar antes de expirar; guardar el <code>sid</code> en <code>sesion_usuario</code> permite que <code>verificarToken</code> cierre sesiones al cambiar clave, deshabilitar cuenta, hacer logout o superar 30 min de inactividad, devolviendo <code>401 SESSION_EXPIRED</code>.",
+          "Porque los tokens JWT no permiten almacenar el rol ni el tiempo de expiración dentro de su payload JSON.",
+          "Para reemplazar la tabla <code>auditoria</code> y registrar en ella cada consulta <code>SELECT</code> realizada sobre el Cardex."
+        ],
+        correct: 1,
+        explanation: "Un JWT puro es válido hasta que expira. Al persistir el <code>sid</code> en <code>sesion_usuario</code>, el middleware <code>verificarToken</code> (<code>authMiddleware.ts</code>) puede invalidar sesiones inmediatamente por cambio de contraseña, deshabilitación por Administrador, logout o inactividad superior a 30 minutos (<code>minutos_inactividad_sesion</code>), respondiendo <code>401 SESSION_EXPIRED</code>."
+      },
+      {
+        id: 2,
+        cat: "sec1",
+        catName: "1. Seguridad y Ley 19.628",
+        speaker: "Benjamín",
+        question: "¿Cómo funciona la rotación de tokens y dónde se guarda el Refresh Token?",
+        options: [
+          "El Access Token dura 7 días y el Refresh Token dura 15 minutos; ambos se guardan cifrados con <code>bcryptjs</code> en <code>localStorage</code>.",
+          "El Refresh Token no se persiste en base de datos; se reutiliza el mismo token indefinidamente hasta que el usuario cambie su clave.",
+          "En <code>authController.ts</code> y <code>sesiones.ts</code>, el Access Token dura 15 min y el Refresh Token 7 días; en <code>sesion_usuario</code> solo se guarda su hash SHA-256 (<code>hashToken</code> en <code>claves.ts</code>) y al renovar se rota reemplazando el hash.",
+          "El Refresh Token se guarda en texto plano en una cookie sin fecha de expiración y se cifra únicamente al viajar en las respuestas <code>GET</code>."
+        ],
+        correct: 2,
+        explanation: "Nunca se almacena el Refresh Token en texto plano en PostgreSQL: en <code>sesion_usuario</code> se guarda únicamente su hash SHA-256 (mediante <code>hashToken</code> en <code>claves.ts</code>). El Access Token expira en 15 minutos, el Refresh Token dura 7 días y cada renovación rota el token reemplazando el hash."
+      },
+      {
+        id: 3,
+        cat: "sec1",
+        catName: "1. Seguridad y Ley 19.628",
+        speaker: "Benjamín",
+        question: "¿Cómo evitan ataques de fuerza bruta en el inicio de sesión?",
+        options: [
+          "Doble capa: <code>limitadorLogin</code> (<code>seguridadHttp.ts</code>) limita a 15 intentos cada 15 min por IP (<code>HTTP 429</code>), y <code>authController.ts</code> cuenta fallos por usuario fijando <code>bloqueado_hasta</code> por 15 min (<code>HTTP 423 Locked</code>) con mensaje genérico para evitar enumeración.",
+          "Bloqueando permanentemente la cuenta al tercer intento fallido (<code>HTTP 403</code>) e informando en pantalla si el correo existe o si solo falló la contraseña.",
+          "Mostrando un CAPTCHA en el frontend tras 5 intentos fallidos, sin llevar ningún contador de intentos ni bloqueos en el backend.",
+          "Limitando a 3 intentos por hora únicamente por dirección IP (<code>HTTP 503</code>) y reiniciando el conteo si cambia el navegador."
+        ],
+        correct: 0,
+        explanation: "Combinan rate limiting por IP en <code>limitadorLogin</code> (15 intentos / 15 min, <code>HTTP 429</code>) con bloqueo por usuario en PostgreSQL (<code>intentos_bloqueo</code> y <code>bloqueado_hasta</code> por 15 min, <code>HTTP 423 Locked</code>). Siempre devuelve el mensaje genérico <em>\"Correo o contraseña incorrectos\"</em>."
+      },
+      {
+        id: 4,
+        cat: "sec1",
+        catName: "1. Seguridad y Ley 19.628",
+        speaker: "Benjamín",
+        question: "¿Cómo implementaron la protección anti-CSRF si es una API REST sin cookies de sesión?",
+        options: [
+          "Generando una cookie <code>XSRF-TOKEN</code> accesible por JavaScript en cada ruta <code>GET</code> y deshabilitando la lista blanca de orígenes.",
+          "Exigiendo <code>Authorization: Bearer</code> (que los navegadores no envían automáticamente) y usando <code>proteccionCsrfMutaciones</code> (<code>seguridadHttp.ts</code>) para validar <code>Origin</code> contra <code>CORS_ORIGIN</code> en mutaciones y bloquear formularios cross-site sin JSON.",
+          "Convirtiendo todas las mutaciones de inventario a peticiones <code>GET</code> firmadas con parámetros en la URL.",
+          "Validando exclusivamente el encabezado <code>User-Agent</code> en los controladores sin inspeccionar el <code>Content-Type</code>."
+        ],
+        correct: 1,
+        explanation: "El middleware <code>proteccionCsrfMutaciones</code> (<code>seguridadHttp.ts</code>) intercepta <code>POST</code>, <code>PUT</code>, <code>PATCH</code> y <code>DELETE</code>, exige autenticación por encabezado <code>Authorization: Bearer</code>, valida el <code>Origin</code> contra <code>CORS_ORIGIN</code> y bloquea <code>application/x-www-form-urlencoded</code>, <code>multipart/form-data</code> o <code>text/plain</code> sin JSON."
+      },
+      {
+        id: 5,
+        cat: "sec1",
+        catName: "1. Seguridad y Ley 19.628",
+        speaker: "Benjamín",
+        question: "¿Cómo protegen los datos bancarios de proveedores en la base de datos y en la API?",
+        options: [
+          "Aplicando un hash SHA-256 irreversible en PostgreSQL y ocultando los campos bancarios únicamente en los componentes visuales del frontend.",
+          "Guardándolos en texto plano en Supabase y codificándolos en <code>Base64</code> dentro de las respuestas JSON para los técnicos.",
+          "Cifrándolos con <code>bcryptjs</code> (factor 10) en el cliente móvil antes de enviarlos por HTTPS sin políticas RLS en Supabase.",
+          "Con <code>cifradoReposo.ts</code> usando AES-256-GCM (IV aleatorio de 12 bytes, Auth Tag de 16 bytes, prefijo <code>enc:v1:</code>), <code>ocultarDatosBancarios.ts</code> que los elimina del JSON salvo para Administrador, y RLS en <code>datos_bancarios_proveedor</code>."
+        ],
+        correct: 3,
+        explanation: "Se protegen en capas: cifrado autenticado en reposo con AES-256-GCM (<code>cifradoReposo.ts</code> usando <code>DATA_ENCRYPTION_KEY</code>), filtrado de salida en <code>ocultarDatosBancarios.ts</code> para cualquier rol distinto de Administrador y aislamiento mediante Row Level Security (RLS) en Supabase."
+      },
+      {
+        id: 6,
+        cat: "sec1",
+        catName: "1. Seguridad y Ley 19.628",
+        speaker: "Benjamín",
+        question: "¿Cómo anonimizan un usuario por la Ley 19.628 sin romper la integridad referencial del Cardex?",
+        options: [
+          "En <code>POST /api/usuarios/:id/anonimizar</code> no se hace <code>DELETE</code>; en una transacción se reemplaza nombre/apellido por <code>'Usuario Anonimo'</code>, <code>rut</code> y <code>especializacion</code> a <code>NULL</code>, correo aleatorio <code>@anonimizado.local</code>, hash de 32 bytes aleatorios, <code>activo = FALSE</code> y se revocan sesiones.",
+          "Ejecutando <code>DELETE FROM usuario CASCADE</code> y moviendo los movimientos históricos del Cardex a una tabla sin claves foráneas.",
+          "Reasignando todas las filas históricas de <code>movimientos_inventario</code> y <code>auditoria</code> al Administrador principal antes de borrar la fila.",
+          "Manteniendo el nombre y el RUT intactos en la base de datos y ocultándolos únicamente en los reportes exportados a CSV."
+        ],
+        correct: 0,
+        explanation: "Como el usuario está referenciado en <code>movimientos_inventario</code>, <code>proyecto</code> y <code>auditoria</code>, <code>usuarioController.ts</code> anonimiza sus datos personales de forma irreversible dentro de una transacción, desactiva la cuenta (<code>activo = FALSE</code>) y revoca todas sus sesiones, preservando intacto el historial contable."
+      },
+      {
+        id: 7,
+        cat: "sec1",
+        catName: "1. Seguridad y Ley 19.628",
+        speaker: "Benjamín",
+        question: "¿Por qué en navegador Web no guardan los tokens JWT en <code>localStorage</code>?",
+        options: [
+          "Porque <code>localStorage</code> tiene un límite máximo de 512 bytes por clave y trunca los tokens JWT firmados.",
+          "Para mitigar robo de credenciales ante un ataque XSS: <code>CLAVES_SENSIBLES_SIN_LOCALSTORAGE</code> en <code>cacheLocal.ts</code> excluye <code>fyag_token</code> y <code>fyag_refresh_token</code> en Web (quedan en memoria efímera), mientras en Android/iOS persisten en <code>Paths.document</code> con <code>expo-file-system</code>.",
+          "Porque Expo Web bloquea por defecto el uso de <code>localStorage</code> en navegadores de escritorio y obliga a usar parámetros en la URL.",
+          "Porque el backend exige que el navegador almacene los tokens en <code>IndexedDB</code> sin cifrar para compartir sesión entre dominios."
+        ],
+        correct: 1,
+        explanation: "Guardar JWT en <code>localStorage</code> expone las credenciales ante scripts maliciosos (XSS). Por eso en <code>frontend/src/nucleo/cacheLocal.ts</code> se excluyen <code>fyag_token</code> y <code>fyag_refresh_token</code> en Web (quedando en memoria de sesión), mientras en móvil usan el almacenamiento privado de la app."
+      },
+      {
+        id: 8,
+        cat: "sec2",
+        catName: "2. BD, ACID e Inventario",
+        speaker: "José y Francisco Miranda",
+        question: "¿Qué pasa si dos bodegueros intentan despachar la última unidad de un insumo al mismo tiempo?",
+        options: [
+          "Ambos egresos se aprueban en paralelo y, si el stock queda en <code>-1</code>, un proceso nocturno a las 02:00 AM genera una nota de ajuste.",
+          "Se previene únicamente en el frontend mediante polling cada 10 segundos para deshabilitar el botón de despacho.",
+          "<code>ejecutarTransaccion</code> (<code>transaccion.ts</code>) usa <code>BEGIN</code> y bloqueo pesimista (<code>SELECT ... FOR UPDATE</code>); la segunda transacción espera al <code>COMMIT</code> de la primera, lee que ya no alcanza (además del <code>CHECK (disponible &gt;= 0)</code>) y hace <code>ROLLBACK</code> limpio.",
+          "PostgreSQL aplica bloqueo optimista sin espera y revierte automáticamente la primera transacción que llegó para darle prioridad a la segunda."
+        ],
+        correct: 2,
+        explanation: "El bloqueo pesimista de fila (<code>SELECT ... FOR UPDATE</code>) dentro de <code>ejecutarTransaccion</code> serializa el acceso concurrente al registro del insumo. Cuando la primera transacción confirma (<code>COMMIT</code>), la segunda evalúa el saldo real, falla la validación / restricción <code>CHECK (disponible &gt;= 0)</code> y realiza un <code>ROLLBACK</code> limpio sin descuadrar el inventario."
+      },
+      {
+        id: 9,
+        cat: "sec2",
+        catName: "2. BD, ACID e Inventario",
+        speaker: "José y Francisco Miranda",
+        question: "¿Cómo garantizan que nadie —ni siquiera un DBA o desarrollador con error en un endpoint— modifique la auditoría?",
+        options: [
+          "Mediante un middleware en Express que bloquea rutas <code>PUT</code> y <code>DELETE</code> hacia <code>/api/auditoria</code>, sin restricciones dentro del motor SQL.",
+          "Ejecutando <code>registrarAuditoria</code> de forma asíncrona fuera de la transacción para que, si falla la bitácora, la operación principal no se interrumpa.",
+          "Almacenando los registros en un archivo de texto plano dentro del contenedor de Render que se respalda una vez al mes.",
+          "En PostgreSQL revocan permisos (<code>REVOKE UPDATE, DELETE ON auditoria FROM PUBLIC</code>) y crean el trigger <code>trg_bloquear_modificacion_auditoria</code> (<code>BEFORE UPDATE OR DELETE</code>); además, <code>registrarAuditoria</code> corre dentro de la misma transacción de la mutación."
+        ],
+        correct: 3,
+        explanation: "La inmutabilidad está reforzada directamente en el motor PostgreSQL mediante revocación de privilegios y un trigger <code>BEFORE UPDATE OR DELETE</code> que lanza una excepción inmediata. Además, <code>auditoriaService.ts</code> se ejecuta dentro de la misma transacción ACID: si falla la auditoría, se revierte toda la mutación."
+      },
+      {
+        id: 10,
+        cat: "sec2",
+        catName: "2. BD, ACID e Inventario",
+        speaker: "José y Francisco Miranda",
+        question: "¿Cómo funciona la diferencia entre stock disponible, comprometido y cuarentena?",
+        options: [
+          "<code>stock_insumos</code> separa las 3 bolsas en <code>NUMERIC(12,3)</code>: al crear solicitud pasa de disponible a comprometido (si se rechaza/anula Pendiente vuelve a disponible); al egresar se descuenta de comprometido hacia <code>movimientos_inventario</code>; lo defectuoso en OC entra a cuarentena y solo sale por devolución a proveedor.",
+          "El stock comprometido se descuenta inmediatamente de <code>movimientos_inventario</code> al crear la solicitud, y los insumos en cuarentena pueden despacharse a obras con permiso de Bodega.",
+          "Solo existen dos columnas (<code>disponible</code> y <code>agotado</code>), mientras que la mercadería defectuosa se suma al stock disponible con costo unitario <code>$0</code>.",
+          "La mercadería en cuarentena puede pasarse directamente a disponible desde la app del Técnico sin pasar por el trigger <code>trg_validar_devolucion_proveedor_cuarentena</code>."
+        ],
+        correct: 0,
+        explanation: "La tabla <code>stock_insumos</code> mantiene tres bolsas con precisión <code>NUMERIC(12,3)</code>: disponible, comprometido (reserva inmediata al solicitar en <code>solicitudInsumosService.ts</code>) y cuarentena (para recepción defectuosa de OC, cuya única salida permitida es devolución a proveedor validada por trigger)."
+      },
+      {
+        id: 11,
+        cat: "sec2",
+        catName: "2. BD, ACID e Inventario",
+        speaker: "José y Francisco Miranda",
+        question: "¿Cómo manejan los insumos a granel (metros de cable, kilos de gas) sin errores de redondeo?",
+        options: [
+          "Almacenando las cantidades en columnas <code>FLOAT</code> de PostgreSQL y aplicando <code>Math.round()</code> en el frontend antes de enviar la solicitud.",
+          "Usando tipo exacto <code>NUMERIC(12,3)</code> en PostgreSQL (nunca <code>FLOAT</code>), tabla <code>contenedor_stock</code> (<code>capacidad_inicial</code> y <code>cantidad_restante</code> por carrete/cilindro), y sanitizando en <code>solicitudInsumosService.ts</code> hasta 3 decimales solo si <code>permite_decimales = TRUE</code>.",
+          "Multiplicando todas las cantidades por 100 en el navegador para guardarlas como enteros y permitiendo decimales en cualquier unidad de medida.",
+          "Redondeando siempre hacia arriba al entero siguiente en cada egreso para evitar registrar sobrantes parciales por carrete o cilindro."
+        ],
+        correct: 1,
+        explanation: "Para evitar errores de punto flotante binario, todos los saldos y movimientos usan <code>NUMERIC(12,3)</code>. Además, <code>contenedor_stock</code> controla cada carrete o cilindro individual y la entrada admite hasta 3 decimales únicamente cuando la unidad tiene <code>permite_decimales = TRUE</code>."
+      },
+      {
+        id: 12,
+        cat: "sec2",
+        catName: "2. BD, ACID e Inventario",
+        speaker: "José y Francisco Miranda",
+        question: "¿Cómo se calculan los 3 descuentos en cascada en facturas y el Precio Medio Ponderado (PMP)?",
+        options: [
+          "Se suman linealmente <code>D1 + D2 + D3</code> sobre el bruto con IVA incluido, y el PMP adopta siempre el costo unitario de la última factura ingresada.",
+          "Los descuentos se aplican después del IVA (19%) y el PMP se calcula como el promedio aritmético simple de todos los precios históricos sin ponderar cantidades.",
+          "En <code>facturaCalculoService.ts</code> se aplica D1 sobre el bruto, D2 sobre ese resultado y D3 sobre el siguiente para obtener <code>precio_unitario_neto</code> y luego IVA (19%); al confirmar recepción, el PMP pondera <code>(valor stock existente + costo neto ingreso) / cantidad total</code> y queda en <code>pmp_historico</code>.",
+          "Solo se aplica el mayor de los tres descuentos en cada línea de factura y el PMP se recalcula una vez al mes mediante una planilla externa."
+        ],
+        correct: 2,
+        explanation: "Los descuentos no se suman linealmente sino en cascada (<code>bruto → D1 → D2 → D3 → precio_unitario_neto → +19% IVA</code>). Al confirmar recepción conforme, el PMP pondera el valor del stock actual más el costo neto del nuevo ingreso dividido por la cantidad total resultante, registrándose en <code>pmp_historico</code> del Cardex."
+      },
+      {
+        id: 13,
+        cat: "sec2",
+        catName: "2. BD, ACID e Inventario",
+        speaker: "José y Francisco Miranda",
+        question: "¿Cómo se asegura que no se puedan borrar físicamente clientes, proveedores o herramientas?",
+        options: [
+          "Ocultando el botón de eliminar en la interfaz web, aunque la base de datos permite ejecutar sentencias <code>DELETE</code> sin restricciones.",
+          "Exportando la fila a un archivo JSON antes de ejecutar el <code>DELETE</code> físico para poder restaurarla manualmente si hace falta.",
+          "Restringiendo el borrado únicamente para el rol Bodeguero, mientras el rol Administrador puede eliminar filas físicamente vía API.",
+          "Mediante Soft Delete (<code>activo = FALSE</code>) reforzado en PostgreSQL con <code>fn_impedir_borrado_fisico()</code> y triggers <code>BEFORE DELETE</code> (<code>trg_impedir_borrado_cliente</code>, <code>trg_impedir_borrado_proveedor</code>, <code>trg_impedir_borrado_herramienta</code>)."
+        ],
+        correct: 3,
+        explanation: "Además del patrón Soft Delete (<code>activo = FALSE</code>) en la capa de aplicación, la integridad histórica se blinda en PostgreSQL mediante la función <code>fn_impedir_borrado_fisico()</code> y tres triggers <code>BEFORE DELETE</code> que rechazan cualquier eliminación física."
+      },
+      {
+        id: 14,
+        cat: "sec3",
+        catName: "3. Frontend, Offline y QR",
+        speaker: "Yulisa y Hugo",
+        question: "¿Qué ocurre si el técnico cierra la app o se le apaga el teléfono mientras está sin señal en una cámara de frío?",
+        options: [
+          "No pierde nada: <code>cacheLocal.ts</code> escribe inmediatamente registros y fotos en archivos JSON físicos (<code>fyag_cache_*.json</code>) con <code>expo-file-system</code>; al reabrir y detectar red, <code>ChipSincronizacion</code> envía la cola en lote a <code>POST /api/sincronizacion</code>.",
+          "Los avances y fotos permanecen solo en el estado en memoria de React, por lo que si el equipo se apaga antes de volver la señal se pierden.",
+          "La aplicación bloquea el formulario de avances y fotografías hasta que el dispositivo detecte conectividad 4G o Wi-Fi estable.",
+          "Se guarda una copia temporal en <code>sessionStorage</code> y el técnico debe exportar manualmente un archivo CSV al regresar a bodega."
+        ],
+        correct: 0,
+        explanation: "Gracias a la persistencia física en el almacenamiento privado del teléfono (<code>fyag_cache_*.json</code> mediante <code>expo-file-system</code> en <code>cacheLocal.ts</code>), cerrar la app o quedarse sin batería no borra los registros; al recuperar señal, <code>ChipSincronizacion</code> despacha automáticamente el lote a <code>POST /api/sincronizacion</code>."
+      },
+      {
+        id: 15,
+        cat: "sec3",
+        catName: "3. Frontend, Offline y QR",
+        speaker: "Yulisa y Hugo",
+        question: "¿Cómo evitan duplicados o sobrescritura de datos cuando el técnico sincroniza tras estar offline?",
+        options: [
+          "Aplicando la regla <em>last-write-wins</em> (el último envío sobrescribe sin aviso cualquier modificación hecha en la central).",
+          "En <code>sincronizacionController.ts</code> cada ítem trae un <code>id_envio</code> único (si se repite por corte de red se marca <code>'duplicado'</code> por idempotencia) y una <code>base_version</code>; si en la central <code>version &gt; base_version</code>, no sobrescribe, guarda en <code>sync_registro_version</code> con estado <code>'conflicto'</code> y alerta al Administrador.",
+          "Rechazando todo el lote con <code>HTTP 500</code> si un elemento tiene conflicto, obligando al técnico a borrar la caché y reescribir los avances.",
+          "Comparando únicamente la fecha y hora del reloj del teléfono contra la hora del servidor sin usar versiones ni identificadores únicos."
+        ],
+        correct: 1,
+        explanation: "La sincronización combina idempotencia mediante <code>id_envio</code> único (evitando duplicados ante reintentos de red) con control de concurrencia por versión (<code>base_version</code>). Si la central avanzó (<code>version &gt; base_version</code>), preserva ambos estados registrando el móvil en <code>sync_registro_version</code> como <code>'conflicto'</code> y alertando al Administrador."
+      },
+      {
+        id: 16,
+        cat: "sec3",
+        catName: "3. Frontend, Offline y QR",
+        speaker: "Yulisa y Hugo",
+        question: "¿Cómo se valida en código que un técnico no devuelva más material sobrante del que retiró?",
+        options: [
+          "Verificando únicamente que la devolución no supere el stock total de bodega central, permitiendo cerrar proyectos con devoluciones pendientes.",
+          "Solo mediante una alerta visual en el frontend; el backend acepta cualquier cantidad positiva para no retrasar el flujo en terreno.",
+          "En frontend y backend (<code>devolucionBodegaService.ts</code> / <code>devolucionController.ts</code>) se calcula <code>Sobrante Máximo = Retirado - Usado en avances - Ya declarado en devoluciones</code>; si supera el límite el servidor lo rechaza, y <code>proyectoController.ts</code> bloquea el cierre mientras haya devoluciones <code>En tránsito</code>.",
+          "Calculando <code>Sobrante Máximo = Retirado + Solicitado</code>, permitiendo devolver insumos que aún siguen comprometidos sin egreso físico."
+        ],
+        correct: 2,
+        explanation: "La cuadratura exacta (<code>Retirado - Usado en avances - Ya declarado en devoluciones</code>) se valida tanto en la interfaz como en el backend. Si el monto excede el sobrante máximo, el servidor rechaza la operación y el proyecto no puede cerrarse mientras existan devoluciones en estado <code>En tránsito</code>."
+      },
+      {
+        id: 17,
+        cat: "sec3",
+        catName: "3. Frontend, Offline y QR",
+        speaker: "Yulisa y Hugo",
+        question: "¿Por qué tuvieron que cambiar el escáner QR durante las pruebas en dispositivos Android?",
+        options: [
+          "Porque Google Play prohibió el uso de la cámara integrada en React Native, obligando a usar lectores Bluetooth externos.",
+          "Porque decidieron eliminar el escaneo óptico y reemplazarlo por ingreso manual de SKU al detectar que la cámara web era incompatible con escritorio.",
+          "Porque la API web consumía demasiada batería con el flash encendido y no leía códigos QR menores a 50 caracteres.",
+          "Porque el primer prototipo usaba la API web (<code>navigator.mediaDevices + &lt;video&gt;</code>), que en el APK nativo mostraba pantalla negra y fallaba con caché vacío; se migró a <code>expo-camera</code> (<code>ModalEscanerQr.tsx</code>) con permisos en <code>app.json</code>, autofoco, lectura &lt;2s, linterna física y manejo de nulos en <code>escanerBodegaUtils.ts</code>."
+        ],
+        correct: 3,
+        explanation: "La API web <code>navigator.mediaDevices + &lt;video&gt;</code> no funcionaba dentro del APK nativo de Android (pantalla negra sin cámara) y fallaba con caché vacío. Migrar a <code>expo-camera</code> en <code>ModalEscanerQr.tsx</code> dio lectura en menos de 2 segundos, autofoco y linterna física para bodegas oscuras, junto con validación de nulos en <code>escanerBodegaUtils.ts</code>."
+      },
+      {
+        id: 18,
+        cat: "sec4",
+        catName: "4. Arquitectura, Cloud y QA",
+        speaker: "Francisco Briones",
+        question: "¿Por qué eligieron una arquitectura Monolítica Modular en Render en vez de Microservicios?",
+        options: [
+          "Por complejidad operativa, consistencia transaccional y presupuesto PyME: un egreso debe actualizar stock, Cardex, costo real y auditoría en una sola transacción ACID en PostgreSQL, lo que un monolito modular en capas logra sin Sagas distribuidas ni costos de múltiples servidores.",
+          "Porque Node.js 22 y Express no soportan llamadas HTTP entre servicios ni despliegues independientes en la nube.",
+          "Para evitar separar rutas, controladores y servicios, manteniendo toda la lógica de negocio dentro de un único archivo principal.",
+          "Porque planificaban migrar a 12 microservicios en Kubernetes durante el Sprint 15, pero Render no ofrecía soporte para bases de datos PostgreSQL."
+        ],
+        correct: 0,
+        explanation: "En FYAG una operación como el egreso de bodega exige atomicidad ACID entre stock, Cardex, costo real del proyecto y auditoría. El monolito modular en capas (rutas, middlewares, controladores y servicios) garantiza esa consistencia en PostgreSQL sin la sobrecarga técnica de transacciones distribuidas (Sagas) ni costos extras de infraestructura."
+      },
+      {
+        id: 19,
+        cat: "sec4",
+        catName: "4. Arquitectura, Cloud y QA",
+        speaker: "Francisco Briones",
+        question: "¿Por qué desactivaron las migraciones automáticas con <code>APLICAR_MIGRACIONES=false</code> en producción?",
+        options: [
+          "Porque Supabase bloquea cualquier sentencia DDL (<code>CREATE</code> o <code>ALTER TABLE</code>) desde scripts externos en producción.",
+          "Porque las 22 migraciones históricas de los 15 sprints se consolidaron en un único DDL limpio y reproducible (<code>estructura_db.md</code> + <code>datos_iniciales.md</code>); dejar <code>APLICAR_MIGRACIONES=false</code> en <code>render.yaml</code> evita re-aplicar scripts antiguos o crear índices duplicados sobre vistas ya consolidadas.",
+          "Porque las migraciones automáticas borraban los datos de <code>stock_insumos</code> cada vez que el servidor reiniciaba tras el Cold Start.",
+          "Para crear y editar las 76 tablas manualmente desde el panel web sin mantener definiciones DDL en el repositorio."
+        ],
+        correct: 1,
+        explanation: "Las 22 migraciones históricas evolucionaron durante los 15 sprints y luego fueron consolidadas en un único DDL reproducible (<code>estructura_db.md</code> + <code>datos_iniciales.md</code>) para aprovisionar Supabase desde cero. Mantener <code>APLICAR_MIGRACIONES=false</code> en <code>render.yaml</code> impide que el arranque intente re-aplicar scripts antiguos o duplicar índices."
+      },
+      {
+        id: 20,
+        cat: "sec4",
+        catName: "4. Arquitectura, Cloud y QA",
+        speaker: "Francisco Briones",
+        question: "¿Cómo probaron el sistema y cómo manejan los respaldos y caídas en producción?",
+        options: [
+          "Solo con pruebas manuales en el navegador sin suites automatizadas, realizando respaldos mensuales en Excel con RPO de 30 días.",
+          "Usando Jest sobre mocks en memoria sin PostgreSQL real, y el APK no contempla failover ni espera extendida ante el Cold Start de Render.",
+          "Con 23 suites unitarias y 3 de integración contra PostgreSQL real usando <code>tsx --test</code>, más <code>eslint-plugin-security</code> y Snyk; el APK inyecta <code>EXPO_PUBLIC_API_URL_ALT</code> (<code>eas.json</code>) con timeout de 45s para el Cold Start, y <code>respaldoController.ts</code> corre diario a las 02:00 AM monitoreando RPO 24h / RTO 4h, cifrado y purga de sesiones expiradas.",
+          "El job de respaldo corre cada 5 minutos desde la app móvil guardando copias sin cifrar en el teléfono con RTO de 48 horas."
+        ],
+        correct: 2,
+        explanation: "El aseguramiento de calidad combina 23 suites unitarias y 3 suites de integración contra PostgreSQL real (<code>npm test</code> y <code>npm run test:integracion</code> con <code>tsx --test</code>) junto a análisis estático (<code>eslint-plugin-security</code> y Snyk). En operación, el APK tiene failover automático (<code>EXPO_PUBLIC_API_URL_ALT</code>) y tolerancia de 45s al Cold Start, más un job diario a las 02:00 AM en <code>respaldoController.ts</code> (RPO 24h, RTO 4h, cifrado obligatorio y purga de tokens expirados)."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let state = {
+      category: "all",
+      mode: "practice",
+      deck: [],
+      currentIndex: 0,
+      answers: {},
+      finished: false
+    };
+
+    // Tema claro/oscuro respetando preferencia del dispositivo
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (prefersDark) document.documentElement.classList.add("dark");
+
+    function updateThemeBtn() {
+      const isDark = document.documentElement.classList.contains("dark");
+      document.getElementById("btn-theme").textContent = isDark ? "☀️ Claro" : "🌙 Oscuro";
+    }
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      updateThemeBtn();
+    });
+    updateThemeBtn();
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildDeck(cat, shouldShuffle = false) {
+      let filtered = cat === "all" ? [...QUESTIONS] : QUESTIONS.filter(q => q.cat === cat);
+      if (shouldShuffle) filtered = shuffleArray(filtered);
+      return filtered.map(q => {
+        if (!shouldShuffle) return { ...q, options: [...q.options] };
+        const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+        const mixed = shuffleArray(indexed);
+        return {
+          ...q,
+          options: mixed.map(o => o.text),
+          correct: mixed.findIndex(o => o.isCorrect)
+        };
+      });
+    }
+
+    function initDeck(cat = state.category, shouldShuffle = false) {
+      state.category = cat;
+      state.deck = buildDeck(cat, shouldShuffle);
+      state.currentIndex = 0;
+      state.answers = {};
+      state.finished = false;
+      renderAll();
+    }
+
+    function getStats() {
+      const total = state.deck.length;
+      let answered = 0;
+      let correctCount = 0;
+      for (const q of state.deck) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.correct) correctCount++;
+        }
+      }
+      return { total, answered, correctCount };
+    }
+
+    function calcChileanGrade(correct, total, passingRatio = 0.6) {
+      if (total === 0) return "1.0";
+      const passingScore = total * passingRatio;
+      let grade;
+      if (correct >= passingScore) {
+        grade = 4.0 + 3.0 * ((correct - passingScore) / (total - passingScore || 1));
+      } else {
+        grade = 1.0 + 3.0 * (correct / (passingScore || 1));
+      }
+      return Math.min(7.0, Math.max(1.0, grade)).toFixed(1);
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById("category-pills");
+      container.innerHTML = "";
+      CATEGORIES.forEach(c => {
+        const count = c.id === "all" ? QUESTIONS.length : QUESTIONS.filter(q => q.cat === c.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (state.category === c.id ? " active" : "");
+        btn.textContent = `${c.label} (${count})`;
+        btn.addEventListener("click", () => initDeck(c.id, false));
+        container.appendChild(btn);
+      });
+    }
+
+    function renderModeToggle() {
+      document.getElementById("mode-practice").classList.toggle("active", state.mode === "practice");
+      document.getElementById("mode-exam").classList.toggle("active", state.mode === "exam");
+    }
+
+    function renderHeaderStats() {
+      const { total, answered, correctCount } = getStats();
+      document.getElementById("stat-progress").textContent = `${answered} / ${total}`;
+      const scoreEl = document.getElementById("stat-score");
+      if (state.mode === "exam" && !state.finished) {
+        scoreEl.textContent = "Nota al finalizar";
+      } else {
+        scoreEl.textContent = `Aciertos: ${correctCount}`;
+      }
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    function renderMap() {
+      const mapEl = document.getElementById("question-map");
+      mapEl.innerHTML = "";
+      state.deck.forEach((q, idx) => {
+        const ans = state.answers[q.id];
+        const isCurrent = !state.finished && idx === state.currentIndex;
+        const showEval = state.mode === "practice" || state.finished;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        btn.className = "map-btn";
+
+        if (ans !== undefined && showEval) {
+          btn.classList.add(ans === q.correct ? "answered-ok" : "answered-bad");
+        } else if (ans !== undefined) {
+          btn.classList.add("answered-neutral");
+        }
+        if (isCurrent) btn.classList.add("current");
+
+        btn.addEventListener("click", () => {
+          state.finished = false;
+          state.currentIndex = idx;
+          renderAll();
+        });
+        mapEl.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const quizView = document.getElementById("quiz-view");
+      const resultsView = document.getElementById("results-view");
+
+      if (state.finished) {
+        quizView.classList.add("hidden");
+        resultsView.classList.remove("hidden");
+        renderResults();
+        return;
+      }
+
+      quizView.classList.remove("hidden");
+      resultsView.classList.add("hidden");
+
+      const q = state.deck[state.currentIndex];
+      if (!q) return;
+
+      const selected = state.answers[q.id];
+      const reveal = selected !== undefined && state.mode === "practice";
+
+      document.getElementById("q-badge-num").textContent = `Pregunta ${q.id} (${state.currentIndex + 1}/${state.deck.length})`;
+      document.getElementById("q-badge-cat").textContent = q.catName;
+      document.getElementById("q-speaker").textContent = `Ideal: ${q.speaker}`;
+      document.getElementById("q-text").innerHTML = q.question;
+
+      const optsEl = document.getElementById("options-container");
+      optsEl.innerHTML = "";
+
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+
+        if (reveal) {
+          if (idx === q.correct) btn.classList.add("correct");
+          else if (idx === selected) btn.classList.add("wrong");
+          btn.disabled = true;
+        } else if (selected === idx) {
+          btn.classList.add("selected");
+        }
+
+        const badge = document.createElement("span");
+        badge.className = "opt-letter";
+        badge.textContent = LETTERS[idx];
+
+        const label = document.createElement("span");
+        label.innerHTML = optHtml;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+        btn.addEventListener("click", () => selectOption(idx));
+        optsEl.appendChild(btn);
+      });
+
+      const fbBox = document.getElementById("feedback-box");
+      const fbTitle = document.getElementById("feedback-title");
+      const fbBody = document.getElementById("feedback-body");
+
+      if (reveal) {
+        fbBox.classList.remove("hidden", "ok", "bad");
+        if (selected === q.correct) {
+          fbBox.classList.add("ok");
+          fbTitle.textContent = `✓ Respuesta correcta (${LETTERS[q.correct]})`;
+        } else {
+          fbBox.classList.add("bad");
+          fbTitle.textContent = `✕ Incorrecto — la correcta es ${LETTERS[q.correct]}`;
+        }
+        fbBody.innerHTML = q.explanation;
+      } else {
+        fbBox.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+      document.getElementById("btn-next").textContent =
+        state.currentIndex === state.deck.length - 1 ? "Ver resultados →" : "Siguiente →";
+    }
+
+    function selectOption(optIdx) {
+      const q = state.deck[state.currentIndex];
+      if (!q) return;
+      if (state.mode === "practice" && state.answers[q.id] !== undefined) return;
+      state.answers[q.id] = optIdx;
+      renderAll();
+    }
+
+    function renderResults() {
+      const { total, answered, correctCount } = getStats();
+      const grade = calcChileanGrade(correctCount, total);
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById("res-score").textContent = `${correctCount} / ${total}`;
+      const gradeEl = document.getElementById("res-grade");
+      gradeEl.textContent = grade;
+      gradeEl.style.color = parseFloat(grade) >= 4.0 ? "var(--success)" : "var(--error)";
+
+      document.getElementById("res-subtitle").textContent =
+        `Respondiste ${answered} de ${total} preguntas (${pct}%). Escala chilena con 60% de exigencia.`;
+
+      const bdEl = document.getElementById("res-breakdown");
+      bdEl.innerHTML = "";
+      CATEGORIES.filter(c => c.id !== "all").forEach(c => {
+        const sub = state.deck.filter(q => q.cat === c.id);
+        if (sub.length === 0) return;
+        const ok = sub.filter(q => state.answers[q.id] === q.correct).length;
+        const subPct = Math.round((ok / sub.length) * 100);
+        const card = document.createElement("div");
+        card.className = "bd-card";
+        card.innerHTML = `
+          <div class="bd-top">
+            <span>${c.label}</span>
+            <span>${ok}/${sub.length} (${subPct}%)</span>
+          </div>
+          <div class="progress-track" style="margin-bottom: 0;">
+            <div class="progress-fill" style="width: ${subPct}%; background-color: ${subPct >= 60 ? "var(--success)" : "var(--warning)"};"></div>
+          </div>
+        `;
+        bdEl.appendChild(card);
+      });
+
+      const wrongQuestions = state.deck.filter(q => state.answers[q.id] !== q.correct);
+      const retryBtn = document.getElementById("btn-retry-wrong");
+      if (wrongQuestions.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `Repasar incorrectas (${wrongQuestions.length})`;
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const onlyWrong = document.getElementById("chk-only-wrong").checked;
+      const listEl = document.getElementById("res-review-list");
+      listEl.innerHTML = "";
+
+      const items = onlyWrong
+        ? state.deck.filter(q => state.answers[q.id] !== q.correct)
+        : state.deck;
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="subtitle">¡Excelente! No hay respuestas incorrectas ni pendientes.</p>`;
+        return;
+      }
+
+      items.forEach(q => {
+        const ans = state.answers[q.id];
+        const isOk = ans === q.correct;
+
+        const card = document.createElement("div");
+        card.className = "review-card " + (isOk ? "ok" : "bad");
+
+        const userText = ans !== undefined
+          ? `Tu respuesta (${LETTERS[ans]}): ${q.options[ans]}`
+          : "Sin responder";
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:12px;">
+            <strong>${isOk ? "✓ Correcta" : "✕ Incorrecta"} — P${q.id} (${q.catName})</strong>
+            <span style="color: var(--muted);">Ideal: ${q.speaker}</span>
+          </div>
+          <div style="font-weight:700;">${q.question}</div>
+          ${!isOk ? `<div style="font-size:12px; color: var(--muted);">${userText}</div>` : ""}
+          <div style="font-size:12px; font-weight:700; color: var(--success);">Correcta (${LETTERS[q.correct]}): ${q.options[q.correct]}</div>
+          <div style="padding-top:6px; border-top:1px solid var(--border);">${q.explanation}</div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderCategoryPills();
+      renderModeToggle();
+      renderHeaderStats();
+      renderMap();
+      renderQuestion();
+    }
+
+    document.getElementById("mode-practice").addEventListener("click", () => {
+      state.mode = "practice";
+      renderAll();
+    });
+    document.getElementById("mode-exam").addEventListener("click", () => {
+      state.mode = "exam";
+      renderAll();
+    });
+    document.getElementById("btn-shuffle").addEventListener("click", () => initDeck(state.category, true));
+    document.getElementById("btn-reset").addEventListener("click", () => initDeck(state.category, false));
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderAll();
+      }
+    });
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (state.currentIndex < state.deck.length - 1) {
+        state.currentIndex++;
+        renderAll();
+      } else {
+        state.finished = true;
+        renderAll();
+      }
+    });
+    document.getElementById("btn-finish").addEventListener("click", () => {
+      state.finished = true;
+      renderAll();
+    });
+    document.getElementById("btn-back-quiz").addEventListener("click", () => {
+      state.finished = false;
+      renderAll();
+    });
+    document.getElementById("btn-restart-all").addEventListener("click", () => initDeck("all", false));
+    document.getElementById("btn-retry-wrong").addEventListener("click", () => {
+      const wrong = state.deck.filter(q => state.answers[q.id] !== q.correct);
+      if (wrong.length === 0) return;
+      state.deck = wrong.map(q => ({ ...q, options: [...q.options] }));
+      state.answers = {};
+      state.currentIndex = 0;
+      state.finished = false;
+      state.mode = "practice";
+      renderAll();
+    });
+    document.getElementById("chk-only-wrong").addEventListener("change", renderReviewList);
+
+    document.addEventListener("keydown", (e) => {
+      if (state.finished) return;
+      const key = e.key.toLowerCase();
+      const mapKey = { "1": 0, "a": 0, "2": 1, "b": 1, "3": 2, "c": 2, "4": 3, "d": 3 };
+      if (key in mapKey) selectOption(mapKey[key]);
+      else if (e.key === "ArrowRight") document.getElementById("btn-next").click();
+      else if (e.key === "ArrowLeft") document.getElementById("btn-prev").click();
+    });
+
+    initDeck("all", false);
+  </script>
+</body>
+</html>
